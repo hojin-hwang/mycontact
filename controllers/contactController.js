@@ -3,7 +3,7 @@ const Contact = require('../models/contactModel');
 
 const getAllContacts = asyncHandler(async (req, res) => {
 	const contacts = await Contact.find();
-	res.status(200).send(contacts);
+	res.render('index.ejs', { contact: contact});
 });
 
 const createContact = asyncHandler(async (req, res) => {
@@ -26,7 +26,7 @@ const getContact = asyncHandler(async (req, res) => {
 		res.status(404);
 		throw new Error('Contact not found');
 	}
-	res.render('index.ejs', { contact: contact});
+	res.status(200).json(contact);
 });
 
 const updateContact = asyncHandler(async (req, res) => {
