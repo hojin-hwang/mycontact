@@ -3,7 +3,7 @@ const Contact = require('../models/contactModel');
 
 const getAllContacts = asyncHandler(async (req, res) => {
 	const contacts = await Contact.find();
-	res.render('index.ejs', { contact: contact});
+	res.render('index.ejs', { contacts: contacts});
 });
 
 const createContact = asyncHandler(async (req, res) => {
