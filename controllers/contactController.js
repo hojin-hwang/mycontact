@@ -26,7 +26,7 @@ const getContact = asyncHandler(async (req, res) => {
 		res.status(404);
 		throw new Error('Contact not found');
 	}
-	res.status(200).json(contact);
+	res.render('index.ejs', { contact: contact});
 });
 
 const updateContact = asyncHandler(async (req, res) => {
